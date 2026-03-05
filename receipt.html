@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Order Receipt — Bridge View Pharmacy</title>
+    <link rel="stylesheet" href="font.css">
+    <style>
+      :root {
+        --bg: #eff8ff;
+        --card: #ffffff;
+        --text: #0b1a2b;
+        --muted: #617284;
+        --brand: #119B6C;
+        --brand-dark: #0f7f58;
+        --line: #d9e8f5;
+      }
+
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+
+      body {
+        font-family: var(--font-stack, Arial, sans-serif);
+        background: linear-gradient(160deg, #e7f6ff, #f7fcff);
+        color: var(--text);
+        min-height: 100vh;
+        padding: 2rem 1rem;
+      }
+
+      .wrap {
+        max-width: 760px;
+        margin: 0 auto;
+      }
+
+      .card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        box-shadow: 0 10px 30px rgba(14, 39, 64, 0.1);
+        overflow: hidden;
+      }
+
+      .header {
+        background: linear-gradient(135deg, var(--brand), #1cbf87);
+        color: #fff;
+        padding: 1.5rem;
+      }
+
+      .header h1 {
+        font-size: 1.6rem;
+        margin-bottom: 0.35rem;
+      }
+
+      .header p { opacity: 0.95; }
+
+      .content {
+        padding: 1.3rem 1.4rem 1.5rem;
+      }
+
+      .row {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.9rem;
+        margin-bottom: 1rem;
+      }
+
+      .box {
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 0.75rem 0.85rem;
+        background: #fbfeff;
+      }
+
+      .label {
+        color: var(--muted);
+        font-size: 0.82rem;
+        margin-bottom: 0.25rem;
+      }
+
+      .value {
+        font-size: 0.96rem;
+        font-weight: 700;
+      }
+
+      .items {
+        margin-top: 0.2rem;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        overflow: hidden;
+      }
+
+      .usage {
+        margin-top: 1rem;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: #fffef8;
+        overflow: hidden;
+      }
+
+      .usage-item {
+        padding: 0.72rem 0.85rem;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .usage-item:last-child { border-bottom: none; }
+
+      .usage-title {
+        font-size: 0.93rem;
+        font-weight: 700;
+        margin-bottom: 0.25rem;
+      }
+
+      .usage-text {
+        font-size: 0.9rem;
+        color: #334;
+      }
+
+      .item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1rem;
+        padding: 0.72rem 0.85rem;
+        border-bottom: 1px solid var(--line);
+        font-size: 0.93rem;
+      }
+
+      .item:last-child { border-bottom: none; }
+
+      .total {
+        margin-top: 1rem;
+        padding: 0.9rem;
+        border-radius: 10px;
+        background: #ecf9f3;
+        border: 1px solid #cceedd;
+        display: flex;
+        justify-content: space-between;
+        font-weight: 700;
+      }
+
+      .actions {
+        margin-top: 1.2rem;
+        display: flex;
+        gap: 0.8rem;
+      }
+
+      .btn {
+        flex: 1;
+        text-align: center;
+        text-decoration: none;
+        border-radius: 10px;
+        padding: 0.78rem 1rem;
+        font-weight: 700;
+      }
+
+      .btn-primary {
+        background: var(--brand);
+        color: #fff;
+      }
+
+      .btn-primary:hover { background: var(--brand-dark); }
+
+      .btn-light {
+        background: #eaf2f9;
+        color: #15324c;
+      }
+
+      @media print {
+        body {
+          background: #ffffff;
+          padding: 0;
+        }
+
+        .actions {
+          display: none;
+        }
+
+        .card {
+          box-shadow: none;
+          border: 1px solid #d9e8f5;
+        }
+      }
+
+      .empty {
+        text-align: center;
+        color: var(--muted);
+        padding: 2rem 1rem;
+      }
+
+      @media (max-width: 640px) {
+        .row { grid-template-columns: 1fr; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <section class="card" id="receiptCard" style="display:none;">
+        <div class="header">
+          <h1>Congratulations! Your order has been placed successfully.</h1>
+          <p>Your payment was completed and your receipt is ready below.</p>
+        </div>
+
+        <div class="content">
+          <div class="row">
+            <div class="box">
+              <div class="label">Receipt Reference</div>
+              <div class="value" id="refValue">-</div>
+            </div>
+            <div class="box">
+              <div class="label">Payment Status</div>
+              <div class="value" id="statusValue">-</div>
+            </div>
+            <div class="box">
+              <div class="label">Customer</div>
+              <div class="value" id="nameValue">-</div>
+            </div>
+            <div class="box">
+              <div class="label">Email</div>
+              <div class="value" id="emailValue">-</div>
+            </div>
+            <div class="box">
+              <div class="label">Phone</div>
+              <div class="value" id="phoneValue">-</div>
+            </div>
+            <div class="box">
+              <div class="label">Mobile Money Network</div>
+              <div class="value" id="networkValue">-</div>
+            </div>
+            <div class="box">
+              <div class="label">Delivery Location</div>
+              <div class="value" id="deliveryLocationValue">-</div>
+            </div>
+            <div class="box">
+              <div class="label">Delivery Contact Number</div>
+              <div class="value" id="deliveryPhoneValue">-</div>
+            </div>
+            <div class="box" style="grid-column: 1 / -1;">
+              <div class="label">Delivery Address</div>
+              <div class="value" id="deliveryAddressValue">-</div>
+            </div>
+          </div>
+
+          <div class="label" style="margin-bottom:0.4rem;">Items</div>
+          <div class="items" id="itemsList"></div>
+
+          <div class="label" style="margin:1rem 0 0.4rem;">How to Take Your Medicines</div>
+          <div class="usage" id="usageList"></div>
+
+          <div class="total" style="margin-top:0.8rem;">
+            <span>Items Subtotal</span>
+            <span id="subtotalPaid">GHS 0.00</span>
+          </div>
+          <div class="total" style="margin-top:0.6rem;">
+            <span>Delivery Fee</span>
+            <span id="deliveryFeePaid">GHS 0.00</span>
+          </div>
+          <div class="total" style="margin-top:0.6rem;">
+            <span>Total Paid</span>
+            <span id="totalPaid">GHS 0.00</span>
+          </div>
+
+          <div class="actions">
+            <a class="btn btn-primary" href="index.html">Back to Home</a>
+            <a class="btn btn-light" href="medicines.html">Continue Shopping</a>
+            <button class="btn btn-light" type="button" onclick="printReceipt()">Print Receipt</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" id="emptyCard" style="display:none;">
+        <div class="empty">
+          No receipt found yet. Complete a payment first.
+          <div style="margin-top:1rem;">
+            <a class="btn btn-primary" href="index.html" style="display:inline-block;">Go to Home</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      function formatMoney(amount, currency) {
+        const number = Number(amount || 0);
+        return (currency || 'GHS') + ' ' + number.toFixed(2);
+      }
+
+      function getUsageInstruction(medicineName) {
+        const name = (medicineName || '').toLowerCase();
+        if (name.includes('paracetamol')) return 'Take 1 tablet every 6-8 hours after food if needed. Do not exceed 8 tablets in 24 hours.';
+        if (name.includes('ibuprofen')) return 'Take 1 tablet every 8 hours after meals. Avoid on an empty stomach.';
+        if (name.includes('loratadine')) return 'Take 1 tablet once daily, preferably at the same time each day.';
+        if (name.includes('zyrtec') || name.includes('cetirizine')) return 'Take 1 tablet once daily, usually in the evening if it causes drowsiness.';
+        if (name.includes('cough relief syrup')) return 'Take 10ml (2 teaspoons) three times daily using a measuring spoon.';
+        if (name.includes('nasal decongestant')) return 'Use 1-2 sprays in each nostril up to 3 times daily. Do not use for more than 5 consecutive days.';
+        if (name.includes('antacid')) return 'Chew 1-2 tablets after meals or at bedtime when needed for acidity.';
+        if (name.includes('oral rehydration salts') || name.includes('ors')) return 'Dissolve one sachet in clean water and sip frequently throughout the day.';
+        if (name.includes('clotrimazole')) return 'Apply a thin layer to the affected skin area 2 times daily after cleaning and drying the area.';
+        if (name.includes('tears naturale') || name.includes('eye drops')) return 'Instill 1-2 drops in affected eye(s) up to 4 times daily as needed.';
+        if (name.includes('vitamin d3')) return 'Take 1 softgel once daily with food unless your doctor advises otherwise.';
+        return 'Use exactly as directed on the medicine label or by your pharmacist/doctor.';
+      }
+
+      function printReceipt() {
+        window.print();
+      }
+
+      const raw = localStorage.getItem('lastReceipt');
+      if (!raw) {
+        document.getElementById('emptyCard').style.display = 'block';
+      } else {
+        const receipt = JSON.parse(raw);
+        document.getElementById('receiptCard').style.display = 'block';
+
+        document.getElementById('refValue').textContent = receipt.reference || '-';
+        document.getElementById('statusValue').textContent = receipt.status || '-';
+        document.getElementById('nameValue').textContent = receipt.customerName || '-';
+        document.getElementById('emailValue').textContent = receipt.customerEmail || '-';
+        document.getElementById('phoneValue').textContent = receipt.customerPhone || '-';
+        document.getElementById('networkValue').textContent = receipt.network || '-';
+        document.getElementById('deliveryLocationValue').textContent = receipt.deliveryLocation || '-';
+        document.getElementById('deliveryPhoneValue').textContent = receipt.deliveryPhone || '-';
+        document.getElementById('deliveryAddressValue').textContent = receipt.deliveryAddress || '-';
+        document.getElementById('subtotalPaid').textContent = formatMoney(receipt.subtotal || receipt.amount, receipt.currency);
+        document.getElementById('deliveryFeePaid').textContent = formatMoney(receipt.deliveryFee || 0, receipt.currency);
+        document.getElementById('totalPaid').textContent = formatMoney(receipt.amount, receipt.currency);
+
+        const itemsList = document.getElementById('itemsList');
+        const usageList = document.getElementById('usageList');
+        const items = Array.isArray(receipt.items) ? receipt.items : [];
+
+        if (items.length === 0) {
+          itemsList.innerHTML = '<div class="item"><span>No items listed</span><span>-</span></div>';
+          usageList.innerHTML = '<div class="usage-item"><div class="usage-text">No medicine instructions available.</div></div>';
+        } else {
+          items.forEach(function (item) {
+            const name = item.name || 'Item';
+            const quantity = Number(item.quantity || 1);
+            const price = Number(item.price || 0);
+            const lineTotal = quantity * price;
+
+            const row = document.createElement('div');
+            row.className = 'item';
+            row.innerHTML = '<span>' + name + ' × ' + quantity + '</span><strong>' + formatMoney(lineTotal, receipt.currency) + '</strong>';
+            itemsList.appendChild(row);
+
+            const usageRow = document.createElement('div');
+            usageRow.className = 'usage-item';
+            usageRow.innerHTML = '<div class="usage-title">' + name + '</div><div class="usage-text">' + getUsageInstruction(name) + '</div>';
+            usageList.appendChild(usageRow);
+          });
+
+          const noteRow = document.createElement('div');
+          noteRow.className = 'usage-item';
+          noteRow.innerHTML = '<div class="usage-text"><strong>Important:</strong> Follow your prescription where applicable. If symptoms persist, contact your pharmacist or doctor.</div>';
+          usageList.appendChild(noteRow);
+        }
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Book Consultation — Bridge View Pharmacy</title>
+  <link rel="stylesheet" href="font.css">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font-stack, Arial, sans-serif);
+      background: #f5fbff;
+      color: #0b1a2b;
+      line-height: 1.5;
+    }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 1rem; }
+
+    .top-bar {
+      background: #87CEEB;
+      color: #fff;
+      padding: 0.5rem 0;
+      border-bottom: 3px solid #6C9FBD;
+      font-size: 0.9rem;
+    }
+    .top-bar .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .navbar {
+      background: #87CEEB;
+      padding: 0.8rem 0;
+      box-shadow: 0 6px 14px rgba(12, 54, 94, 0.18);
+    }
+    .nav-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+    }
+    .logo { font-weight: 800; color: #fff; font-size: 1.3rem; text-decoration: none; }
+    .nav-links { display: flex; gap: 1.2rem; flex-wrap: wrap; }
+    .nav-links a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      border-bottom: 2px solid transparent;
+      padding-bottom: 2px;
+    }
+    .nav-links a.active, .nav-links a:hover { border-bottom-color: #fff; }
+
+    .page-wrap { padding: 2rem 0 3rem; }
+    .page-card {
+      background: #fff;
+      border: 1px solid #d9ebf6;
+      border-radius: 16px;
+      padding: 1.4rem;
+      box-shadow: 0 8px 22px rgba(14, 39, 64, 0.08);
+    }
+
+    .header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+    }
+    h1 { font-size: 2rem; color: #0b1a2b; margin-bottom: 0.3rem; }
+    p.lead { color: #4f6370; }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 0.65rem 0.95rem;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-block;
+      cursor: pointer;
+    }
+    .btn-home { background: #e6f2f9; color: #12364f; }
+    .btn-submit { background: #119B6C; color: #fff; }
+
+    form .row { display: flex; gap: 0.9rem; margin-top: 0.9rem; }
+    .col-2 { flex: 1; }
+    form label { display: block; margin-bottom: 0.35rem; font-weight: 600; color: #23465f; }
+    input, select, textarea {
+      width: 100%;
+      border: 1px solid #d6e7f2;
+      border-radius: 10px;
+      padding: 0.72rem 0.8rem;
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+    textarea { min-height: 96px; resize: vertical; }
+
+    .submit-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 1rem;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+    }
+    .note { font-size: 0.87rem; color: #4f6370; }
+    .success {
+      background: #ebfbf3;
+      border-left: 4px solid #119B6C;
+      color: #175a44;
+      padding: 0.75rem 0.9rem;
+      margin-top: 1rem;
+      border-radius: 8px;
+    }
+
+    .footer {
+      margin-top: 2rem;
+      background: #0b1a2b;
+      color: #d8e6f3;
+      padding: 1rem 0;
+      font-size: 0.9rem;
+      text-align: center;
+    }
+
+    @media (max-width: 760px) {
+      form .row { flex-direction: column; }
+      h1 { font-size: 1.6rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-bar">
+    <div class="container">
+      <div>Tantra Hills Roundabout, opposite the GOIL filling station</div>
+      <div>+233 53 785 8896</div>
+    </div>
+  </div>
+
+  <div class="navbar">
+    <div class="container nav-container">
+      <a class="logo" href="index.html">BRIDGE VIEW PHARMACY</a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="medicines.html">Medicines</a>
+        <a href="consult.html" class="active">Consult</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </div>
+
+  <main class="page-wrap">
+    <div class="container">
+      <section class="page-card">
+        <div class="header-row">
+          <div>
+            <h1>Book a Consultation</h1>
+            <p class="lead">Choose your preferred specialist, date, and time — we will confirm your appointment shortly.</p>
+          </div>
+          <a class="btn btn-home" href="index.html">← Back to Home</a>
+        </div>
+
+        <form id="bookingForm">
+          <div class="row">
+            <div class="col-2">
+              <label for="firstName">First name</label>
+              <input id="firstName" name="firstName" required>
+            </div>
+            <div class="col-2">
+              <label for="lastName">Last name</label>
+              <input id="lastName" name="lastName" required>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-2">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" required>
+            </div>
+            <div class="col-2">
+              <label for="phone">Telephone</label>
+              <input id="phone" name="phone" required>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-2">
+              <label for="specialist">Choose specialist</label>
+              <select id="specialist" name="specialist">
+                <option value="pharmacist">Pharmacist</option>
+                <option value="nutritionist">Nutritionist</option>
+                <option value="general">General Practitioner</option>
+              </select>
+            </div>
+            <div class="col-2">
+              <label for="date">Preferred date</label>
+              <input id="date" name="date" type="date" required>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-2">
+              <label for="time">Preferred time</label>
+              <input id="time" name="time" type="time" required>
+            </div>
+            <div class="col-2">
+              <label for="notes">Notes (symptoms, concerns)</label>
+              <textarea id="notes" name="notes" placeholder="Optional"></textarea>
+            </div>
+          </div>
+
+          <div class="submit-row">
+            <div class="note">You will receive a confirmation SMS/email after review.</div>
+            <button class="btn btn-submit" type="submit">Request Appointment</button>
+          </div>
+        </form>
+
+        <div id="bookingMessage" aria-live="polite"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">© 2025 Bridge View Pharmacy</div>
+  </footer>
+
+  <script>
+    const form = document.getElementById('bookingForm');
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      const appt = {
+        firstName: form.firstName.value.trim(),
+        lastName: form.lastName.value.trim(),
+        email: form.email.value.trim(),
+        phone: form.phone.value.trim(),
+        specialist: form.specialist.value,
+        date: form.date.value,
+        time: form.time.value,
+        notes: form.notes.value.trim(),
+        createdAt: new Date().toISOString()
+      };
+
+      const list = JSON.parse(localStorage.getItem('appointments') || '[]');
+      list.push(appt);
+      localStorage.setItem('appointments', JSON.stringify(list));
+
+      document.getElementById('bookingMessage').innerHTML = '<div class="success">Thanks, ' + appt.firstName + '! Your appointment request for ' + appt.date + ' at ' + appt.time + ' was submitted. We will confirm shortly.</div>';
+      form.reset();
+      window.scrollTo({top:0,behavior:'smooth'});
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,1303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bridge View Pharmacy | home</title>
+  <!-- Font Awesome 5 (free) -->
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css">
+  <!-- Google Fonts: Inter (clean & modern) -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(135, 206, 235, 0.28), transparent 38%),
+        radial-gradient(circle at 84% 18%, rgba(0, 191, 255, 0.22), transparent 35%),
+        linear-gradient(180deg, #eef9ff 0%, #f5fcff 46%, #ecf7ff 100%);
+      color: #0b1a2b;              /* almost black with a hint of blue */
+      line-height: 1.5;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: -1;
+      filter: blur(2px);
+    }
+
+    body::before {
+      width: 420px;
+      height: 420px;
+      left: -120px;
+      top: 140px;
+      background: radial-gradient(circle, rgba(135, 206, 235, 0.16) 0%, rgba(135, 206, 235, 0.02) 68%, transparent 100%);
+    }
+
+    body::after {
+      width: 360px;
+      height: 360px;
+      right: -100px;
+      top: 320px;
+      background: radial-gradient(circle, rgba(0, 191, 255, 0.14) 0%, rgba(0, 191, 255, 0.01) 66%, transparent 100%);
+    }
+
+    /* main container */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    /* ----- HEADER & NAV (deep blue + white) ----- */
+    .top-bar {
+      background-color: #87CEEB;    /* sky blue */
+      color: white;
+      padding: 0.5rem 0;
+      font-size: 0.9rem;
+      border-bottom: 3px solid #6C9FBD;
+    }
+
+    .top-bar .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .top-contact i {
+      margin-right: 6px;
+      color: #ffffff;
+    }
+
+    .top-contact span {
+      margin-right: 1.8rem;
+    }
+
+    .top-tagline {
+      font-weight: 500;
+      letter-spacing: 0.3px;
+      color: #ffffff;
+    }
+
+    /* main navbar */
+    .navbar {
+      background-color: #87CEEB;    /* sky blue */
+      padding: 0.8rem 0;
+      box-shadow: 0 6px 14px rgba(0, 61, 122, 0.3);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .nav-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo i {
+      font-size: 2.4rem;
+      color: #ffffff;              /* white */
+    }
+
+    .logo span {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: -0.5px;
+    }
+
+    .logo span small {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-left: 8px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.4rem;
+      align-items: center;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 500;
+      color: #ffffff;
+      font-size: 1.05rem;
+      transition: 0.2s;
+      padding: 0.3rem 0;
+      border-bottom: 2px solid transparent;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      border-bottom-color: #ffffff;
+      color: #ffffff;
+    }
+
+    .nav-icons a {
+      color: white;
+      margin-left: 1.5rem;
+      font-size: 1.2rem;
+      transition: color 0.2s;
+    }
+
+    .nav-icons a:hover {
+      color: #e0e0e0;
+    }
+
+    /* HERO section – deep blue */
+    .hero {
+      background: linear-gradient(135deg, #87CEEB 0%, #00BFFF 40%, #6C9FBD 100%);
+      color: white;
+      padding: 2.8rem 0 3.5rem 0;
+      margin-bottom: 2.5rem;
+      border-bottom: 4px solid #5DADE2;
+      box-shadow: inset 0 -2px 8px rgba(0,0,0,0.1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 20% 28%, rgba(255,255,255,0.22), transparent 42%),
+        radial-gradient(circle at 82% 70%, rgba(255,255,255,0.18), transparent 38%);
+      pointer-events: none;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      left: -8%;
+      right: -8%;
+      bottom: -28px;
+      height: 72px;
+      background: radial-gradient(90% 90% at 50% 8%, rgba(255,255,255,0.35) 0%, rgba(255,255,255,0.08) 52%, transparent 100%);
+      pointer-events: none;
+    }
+
+    .hero .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 2rem;
+    }
+
+    .hero-text h1 {
+      font-size: 2.8rem;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 0.8rem;
+    }
+
+    .hero-text h1 span {
+      color: #ffffff;
+      border-bottom: 3px solid #ffffff;
+    }
+
+    .hero-text p {
+      font-size: 1.2rem;
+      max-width: 550px;
+      color: #ffffff;
+      margin-bottom: 2rem;
+    }
+
+    .search-box {
+      display: flex;
+      max-width: 500px;
+      background: white;
+      border-radius: 60px;
+      overflow: hidden;
+      box-shadow: 0 8px 18px rgba(0, 61, 122, 0.3);
+      border: 1px solid #87CEEB;
+    }
+
+    .search-box input {
+      flex: 1;
+      border: none;
+      outline: none;
+      padding: 1rem 1.8rem;
+      font-size: 1rem;
+      font-weight: 500;
+      color: #87CEEB;
+    }
+
+    .search-box button {
+      background-color: #87CEEB;
+      border: none;
+      color: white;
+      padding: 0 2.2rem;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      border-left: 2px solid #6C9FBD;
+    }
+
+    .search-box button i {
+      font-size: 1rem;
+    }
+
+    .search-box button:hover {
+      background-color: #00BFFF;
+    }
+
+    .hero-offer {
+      background: rgba(255, 255, 255, 0.16);
+      padding: 1.5rem 2rem;
+      border-radius: 28px;
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      box-shadow: 0 12px 22px rgba(0, 61, 122, 0.2);
+      backdrop-filter: blur(3px);
+    }
+
+    .hero-offer p {
+      font-size: 1.4rem;
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+    }
+
+    .hero-offer p i {
+      color: #ffffff;
+      margin-right: 8px;
+    }
+
+    .hero-offer small {
+      color: #ffffff;
+      font-size: 0.95rem;
+    }
+
+    /* featured categories / deep blue badges */
+    .section-title {
+      font-size: 2rem;
+      font-weight: 700;
+      margin: 2rem 0 1.8rem 0;
+      color: #87CEEB;
+      border-left: 8px solid #87CEEB;
+      padding-left: 1.5rem;
+    }
+
+    .category-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .chip {
+      background: #87CEEB;
+      color: white;
+      padding: 0.6rem 1.6rem;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: 1px solid #87CEEB;
+      box-shadow: 0 4px 6px rgba(135, 206, 235, 0.15);
+      transition: 0.2s;
+    }
+
+    .chip i {
+      margin-right: 8px;
+      color: #ffffff;
+    }
+
+    .chip:hover {
+      background: #00BFFF;
+      border-color: #00BFFF;
+      transform: translateY(-2px);
+    }
+
+    /* drug cards – deep blue theme */
+    .drug-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 2rem;
+      margin-bottom: 4rem;
+    }
+
+    .drug-card {
+      background: #ffffff;          /* white */
+      border-radius: 28px;
+      padding: 1.5rem 1.2rem 1.8rem 1.2rem;
+      box-shadow: 0 18px 30px -10px rgba(65, 153, 204, 0.2);
+      transition: transform 0.25s ease, box-shadow 0.3s;
+      border: 1px solid #d6e8f3;
+      color: #87CEEB;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .drug-card::before {
+      content: "";
+      position: absolute;
+      left: -22%;
+      top: -36px;
+      width: 170px;
+      height: 72px;
+      background: radial-gradient(circle at 50% 50%, rgba(135, 206, 235, 0.25), rgba(135, 206, 235, 0.03) 72%, transparent 100%);
+      pointer-events: none;
+    }
+
+    .drug-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 28px 34px -8px rgba(135, 206, 235, 0.25);
+      border-color: #87CEEB;
+    }
+
+    /* hide the circular icon elements entirely */
+    .drug-img {
+      display: none !important;
+    }
+
+    .drug-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .drug-category {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      font-weight: 600;
+      color: #00BFFF;
+      margin-bottom: 0.4rem;
+    }
+
+    .drug-name {
+      font-size: 1.6rem;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+      line-height: 1.2;
+      color: #87CEEB;
+    }
+
+    .drug-desc {
+      font-size: 0.9rem;
+      color: #666666;
+      margin-bottom: 1rem;
+      line-height: 1.4;
+    }
+
+    .drug-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: auto;
+      border-top: 1px dashed #e0e0e0;
+      padding-top: 1rem;
+    }
+
+    .drug-price {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #87CEEB;
+    }
+
+    /* Home page: hide prices on the main medicines list as requested */
+    .drug-price { display: none; }
+
+    .drug-price small {
+      font-size: 0.8rem;
+      font-weight: 400;
+      color: #999999;
+      margin-left: 4px;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 2px solid #87CEEB;
+      color: #87CEEB;
+      border-radius: 40px;
+      padding: 0.5rem 1.2rem;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .btn-outline i {
+      margin-right: 6px;
+      font-size: 0.8rem;
+      color: #87CEEB;
+    }
+
+    .btn-outline:hover {
+      background: #87CEEB;
+      border-color: #87CEEB;
+      color: white;
+    }
+
+    /* prescription banner – deep blue */
+    .prescription-banner {
+      background: linear-gradient(135deg, #87CEEB 0%, #5dbadf 52%, #6fbfda 100%);
+      border-radius: 40px;
+      padding: 2.5rem 3rem;
+      margin: 3rem 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 2rem;
+      border: 1px solid #74bddb;
+      box-shadow: 0 20px 28px -10px rgba(0, 80, 130, 0.25);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .prescription-banner::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 12% 30%, rgba(255,255,255,0.28), transparent 38%), radial-gradient(circle at 82% 74%, rgba(255,255,255,0.2), transparent 34%);
+      pointer-events: none;
+    }
+
+    .banner-text h2 {
+      font-size: 2rem;
+      color: white;
+      margin-bottom: 0.5rem;
+    }
+
+    .banner-text h2 i {
+      color: #ffffff;
+      margin-right: 12px;
+    }
+
+    .banner-text p {
+      color: #ffffff;
+      font-size: 1.1rem;
+    }
+
+    .blue-btn {
+      background: white;
+      border: none;
+      color: #87CEEB;
+      padding: 1rem 2.8rem;
+      border-radius: 60px;
+      font-size: 1.3rem;
+      font-weight: 700;
+      border: 2px solid white;
+      transition: 0.2s;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .blue-btn i {
+      color: #87CEEB;
+    }
+
+    .blue-btn:hover {
+      background: #f0f0f0;
+      border-color: #ffffff;
+    }
+
+    /* footer – deep blue */
+    .footer {
+      background: #87CEEB;            /* sky blue */
+      color: white;
+      padding: 3rem 0 2rem 0;
+      margin-top: 4rem;
+      border-top: 6px solid #6C9FBD;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 2.5rem;
+    }
+
+    .footer-col p {
+      margin: 0.8rem 0;
+      font-size: 0.95rem;
+    }
+
+    .footer-col p i {
+      color: #ffffff;
+      width: 28px;
+    }
+
+    .footer-col h4 {
+      color: white;
+      margin-bottom: 1rem;
+      border-left: 4px solid #ffffff;
+      padding-left: 0.8rem;
+    }
+
+    .footer-col ul {
+      list-style: none;
+    }
+
+    .footer-col ul li {
+      margin-bottom: 0.7rem;
+    }
+
+    .footer-col ul li a {
+      color: #ffffff;
+      text-decoration: none;
+    }
+
+    .footer-col ul li a:hover {
+      color: #e0e0e0;
+    }
+
+    .copyright {
+      text-align: center;
+      margin-top: 3rem;
+      padding-top: 1.8rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+    }
+
+    .checkout-modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .checkout-modal.active {
+      display: flex;
+    }
+
+    .checkout-content {
+      background: white;
+      border-radius: 16px;
+      padding: 2rem;
+      max-width: 500px;
+      width: 90%;
+      max-height: 80vh;
+      overflow-y: auto;
+      box-shadow: 0 10px 40px rgba(0, 61, 122, 0.3);
+    }
+
+    .checkout-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+      border-bottom: 2px solid #e0e0e0;
+      padding-bottom: 1rem;
+    }
+
+    .checkout-header h2 {
+      color: #87CEEB;
+      font-size: 1.8rem;
+    }
+
+    .close-btn {
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      color: #87CEEB;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .cart-items-section {
+      margin-bottom: 1.5rem;
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.8rem 0;
+      border-bottom: 1px solid #f0f0f0;
+    }
+
+    .cart-item-info {
+      flex: 1;
+    }
+
+    .cart-item-name {
+      color: #87CEEB;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .cart-item-qty {
+      color: #666;
+      font-size: 0.85rem;
+      margin-top: 0.2rem;
+    }
+
+    .cart-item-total {
+      color: #87CEEB;
+      font-weight: 600;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .delete-btn {
+      background: #ff6b6b;
+      border: none;
+      color: white;
+      padding: 0.4rem 0.8rem;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 0.8rem;
+      transition: background 0.2s;
+    }
+
+    .delete-btn:hover {
+      background: #ff5252;
+    }
+
+    .cart-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem;
+      background: #e0f7ff;
+      border-radius: 8px;
+      margin-bottom: 1.5rem;
+    }
+
+    .cart-total-label {
+      color: #87CEEB;
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    .cart-total-amount {
+      color: #87CEEB;
+      font-weight: 700;
+      font-size: 1.4rem;
+    }
+
+    .payment-methods {
+      margin-bottom: 1.5rem;
+    }
+
+    .payment-methods h3 {
+      color: #87CEEB;
+      font-size: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .payment-option {
+      display: flex;
+      align-items: center;
+      padding: 1rem;
+      border: 2px solid #e0e0e0;
+      border-radius: 8px;
+      margin-bottom: 0.8rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .payment-option:hover {
+      border-color: #87CEEB;
+      background: #f8f8f8;
+    }
+
+    .payment-option input[type="radio"] {
+      margin-right: 1rem;
+      cursor: pointer;
+      accent-color: #87CEEB;
+    }
+
+    .payment-option-icon {
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      margin-right: 0.8rem;
+      color: #87CEEB;
+    }
+
+    .payment-option-text {
+      flex: 1;
+    }
+
+    .payment-option-name {
+      color: #87CEEB;
+      font-weight: 600;
+    }
+
+    .payment-option-desc {
+      color: #999;
+      font-size: 0.8rem;
+    }
+
+    .checkout-buttons {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .btn-pay {
+      flex: 1;
+      background: #87CEEB;
+      color: white;
+      border: none;
+      padding: 1rem;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: 0.2s;
+    }
+
+    .btn-pay:hover {
+      background: #00BFFF;
+    }
+
+    .btn-pay:disabled {
+      background: #ccc;
+      cursor: not-allowed;
+    }
+
+    .btn-cancel {
+      flex: 1;
+      background: #f0f0f0;
+      color: #87CEEB;
+      border: 2px solid #ddd;
+      padding: 1rem;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: 0.2s;
+    }
+
+    .btn-cancel:hover {
+      background: #e0e0e0;
+    }
+
+    /* mobile tweaks */
+    @media (max-width: 700px) {
+      .nav-container {
+        flex-direction: column;
+        gap: 0.8rem;
+      }
+      .hero-text h1 {
+        font-size: 2.2rem;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="font.css">
+</head>
+<body>
+  <!-- top bar – hint of blue & black -->
+  <div class="top-bar">
+    <div class="container">
+      <div class="top-contact">
+        <span><i class="fas fa-map-marker-alt"></i> Tantra Hills Roundabout, opposite the GOIL filling station</span>
+        <span><i class="fas fa-phone-alt"></i> +233 53 785 8896</span>
+      </div>
+      <div class="top-tagline"><i class="fas fa-prescription-bottle-alt"></i> Trusted since 1987</div>
+    </div>
+  </div>
+
+  <!-- main navigation – black & blue theme -->
+  <div class="navbar">
+    <div class="container nav-container">
+      <div class="logo">
+        <i class="fas fa-clinic-medical"></i>
+        <span>BRIDGE VIEW <small>PHARMACY</small></span>
+      </div>
+      <div class="nav-links">
+        <a href="index.html" class="active">Home</a>
+        <a href="medicines.html">Medicines</a>
+        <a href="wellness.html">Wellness</a>
+        <a href="consult.html">Consult</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div class="nav-icons">
+        <a href="#"><i class="fas fa-user-circle"></i></a>
+        <a href="#" id="cartIcon" style="position: relative;"><i class="fas fa-shopping-cart"></i><span id="cartCount" style="position: absolute; top: -8px; right: -8px; background: #ff6b6b; color: white; border-radius: 50%; width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; font-size: 0.7rem; font-weight: 700;">0</span></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- hero with blue + black dominance -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-text">
+        <h1>Your health, <span>our commitment</span></h1>
+        <p>Online-shop medicine essentials ready for pickup or delivery. Genuine brands + generics.</p>
+        <div class="search-box">
+          <input type="text" placeholder="Search for Paracetamol, Vitamin D3...">
+          <button><i class="fas fa-search"></i> Find</button>
+        </div>
+      </div>
+      <div class="hero-offer">
+        <p><i class="fas fa-tags"></i> 30% off first order</p>
+        <small>on pain relief, allergy & wellness essentials • code: BLUE30</small>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <!-- small previews of main pages -->
+    <div class="home-previews" style="display:flex;gap:1rem;margin:1rem 0 1.5rem 0;flex-wrap:wrap">
+      <a href="about.html" class="chip" style="background:#ffffff;color:#0b1a2b">About Us</a>
+      <a href="wellness.html" class="chip" style="background:#ffffff;color:#0b1a2b">Services</a>
+      <a href="medicines.html" class="chip" style="background:#ffffff;color:#0b1a2b">Products</a>
+      <a href="offers.html" class="chip" style="background:#ffffff;color:#0b1a2b">Offers</a>
+      <a href="consult.html" class="chip" style="background:#ffffff;color:#0b1a2b">Online Booking</a>
+      <a href="contact.html" class="chip" style="background:#ffffff;color:#0b1a2b">Contact</a>
+    </div>
+
+    <div style="display:flex;align-items:center;gap:12px;justify-content:space-between">
+      <h2 class="section-title"> popular drugs (blue & black selection)</h2>
+      <a href="frequently-bought.html" class="btn" style="margin-left:auto">Frequently bought items</a>
+    </div>
+
+    <!-- multiple drugs grid — 8 different meds with blue/black cards -->
+    <div class="drug-grid">
+      <!-- drug 1 -->
+      <div class="drug-card">
+        <div class="drug-img"><i class="fas fa-capsules"></i></div>
+        <div class="drug-category">cold &amp; flu</div>
+        <div class="drug-name">Cough Relief Syrup</div>
+        <div class="drug-desc">Dextromethorphan 100ml · dry cough support</div>
+        <div class="drug-footer">
+          <span class="drug-price">₵11.90 <small>/box</small></span>
+          <button class="btn-outline"><i class="fas fa-cart-plus"></i> add</button>
+        </div>
+      </div>
+
+      <!-- drug 2 -->
+      <div class="drug-card">
+        <div class="drug-img"><i class="fas fa-tablets"></i></div>
+        <div class="drug-category">pain relief</div>
+        <div class="drug-name">Paracetamol</div>
+        <div class="drug-desc">500mg tablets, 100 pack · fever & mild pain</div>
+        <div class="drug-footer">
+          <span class="drug-price">₵5.25 <small>/box</small></span>
+          <button class="btn-outline"><i class="fas fa-cart-plus"></i> add</button>
+        </div>
+      </div>
+
+      <!-- drug 3 -->
+      <div class="drug-card">
+        <div class="drug-img"><i class="fas fa-heart"></i></div>
+        <div class="drug-category">digestive</div>
+        <div class="drug-name">Antacid Plus</div>
+        <div class="drug-desc">Chewable antacid tablets, 24 count · acidity relief</div>
+        <div class="drug-footer">
+          <span class="drug-price">₵18.40 <small>/box</small></span>
+          <button class="btn-outline"><i class="fas fa-cart-plus"></i> add</button>
+        </div>
+      </div>
+
+      <!-- drug 4 -->
+      <div class="drug-card">
+        <div class="drug-img"><i class="fas fa-lungs"></i></div>
+        <div class="drug-category">allergy</div>
+        <div class="drug-name">Loratadine</div>
+        <div class="drug-desc">10mg tablets, 30 count · non-drowsy allergy support</div>
+        <div class="drug-footer">
+          <span class="drug-price">₵24.50 <small>/box</small></span>
+          <button class="btn-outline"><i class="fas fa-cart-plus"></i> add</button>
+        </div>
+      </div>
+
+      <!-- drug 5 -->
+      <div class="drug-card">
+        <div class="drug-img"><i class="fas fa-pill"></i></div>
+        <div class="drug-category">allergy</div>
+        <div class="drug-name">Zyrtec</div>
+        <div class="drug-desc">Cetirizine 10mg, 30 tablets · allergies</div>
+        <div class="drug-footer">
+          <span class="drug-price">₵9.75 <small>/box</small></span>
+          <button class="btn-outline"><i class="fas fa-cart-plus"></i> add</button>
+        </div>
+      </div>
+
+      <!-- drug 6 -->
+      <div class="drug-card">
+        <div class="drug-img"><i class="fas fa-tablets"></i></div>
+        <div class="drug-category">cold &amp; flu</div>
+        <div class="drug-name">Nasal Decongestant</div>
+        <div class="drug-desc">Nasal spray 15ml · blocked nose relief</div>
+        <div class="drug-footer">
+          <span class="drug-price">₵12.30 <small>/box</small></span>
+          <button class="btn-outline"><i class="fas fa-cart-plus"></i> add</button>
+        </div>
+      </div>
+
+      <!-- drug 7 -->
+      <div class="drug-card">
+        <div class="drug-img"><i class="fas fa-tablets"></i></div>
+        <div class="drug-category">pain relief</div>
+        <div class="drug-name">Ibuprofen</div>
+        <div class="drug-desc">400mg, 50 coated tablets · inflammation</div>
+        <div class="drug-footer">
+          <span class="drug-price">₵7.90 <small>/box</small></span>
+          <button class="btn-outline"><i class="fas fa-cart-plus"></i> add</button>
+        </div>
+      </div>
+
+      <!-- drug 8 -->
+      <div class="drug-card">
+        <div class="drug-img"><i class="fas fa-pills"></i></div>
+        <div class="drug-category">digestive</div>
+        <div class="drug-name">Oral Rehydration Salts</div>
+        <div class="drug-desc">ORS sachets, 10 pack · dehydration support</div>
+        <div class="drug-footer">
+          <span class="drug-price">₵22.80 <small>/box</small></span>
+          <button class="btn-outline"><i class="fas fa-cart-plus"></i> add</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- banner with prescription refill (blue/black) -->
+    <div class="prescription-banner">
+      <div class="banner-text">
+        <h2><i class="fas fa-file-prescription"></i> Need a refill?</h2>
+        <p>Upload your prescription & we’ll prepare your order in 1 hour.</p>
+      </div>
+      <button class="blue-btn" onclick="window.location.href='prescription.html'"><i class="fas fa-upload"></i> Upload script</button>
+    </div>
+
+    <!-- one more drug row: additional three medicines – still blue/black style -->
+    <h2 class="section-title">🩺 you may also need</h2>
+    <div class="drug-grid" style="grid-template-columns: repeat(3, 1fr);">
+      <div class="drug-card">
+        <div class="drug-img"><i class="fas fa-spray-can"></i></div>
+        <div class="drug-category">skin care</div>
+        <div class="drug-name">Clotrimazole</div>
+        <div class="drug-desc">1% cream, 20g · antifungal</div>
+        <div class="drug-footer"><span class="drug-price">₵8.40</span><button class="btn-outline"><i class="fas fa-cart-plus"></i></button></div>
+      </div>
+      <div class="drug-card">
+        <div class="drug-img"><i class="fas fa-eye"></i></div>
+        <div class="drug-category">eye care</div>
+        <div class="drug-name">Tears Naturale</div>
+        <div class="drug-desc">lubricant eye drops, 15ml</div>
+        <div class="drug-footer"><span class="drug-price">₵13.25</span><button class="btn-outline"><i class="fas fa-cart-plus"></i></button></div>
+      </div>
+      <div class="drug-card">
+        <div class="drug-img"><i class="fas fa-droplet"></i></div>
+        <div class="drug-category">vitamins</div>
+        <div class="drug-name">Vitamin D3</div>
+        <div class="drug-desc">2000 IU, 90 softgels</div>
+        <div class="drug-footer"><span class="drug-price">₵16.90</span><button class="btn-outline"><i class="fas fa-cart-plus"></i></button></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- footer – deep black & blue details -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <h4>Bridge View Pharmacy</h4>
+        <p><i class="fas fa-phone-alt"></i> +1 (212) 555 9780</p>
+        <p><i class="fas fa-envelope"></i> care@bridgeviewpharm.com</p>
+        <p><i class="fas fa-clock"></i> 24/7 — always open</p>
+      </div>
+      <div class="footer-col">
+        <h4>support</h4>
+        <ul>
+          <li><a href="faqs.html">FAQs</a></li>
+          <li><a href="prescription.html">Prescription</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>follow</h4>
+        <ul>
+          <li><a href="https://instagram.com/" target="_blank" rel="noopener"><i class="fab fa-instagram"></i> instagram</a></li>
+          <li><a href="https://facebook.com/" target="_blank" rel="noopener"><i class="fab fa-facebook"></i> facebook</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyright container">
+      <i class="fas fa-capsules" style="color:#ffffff;"></i> 2025 Bridge View Pharmacy – all rights reserved. deep blue & white care.
+    </div>
+  </footer>
+
+  <!-- Checkout Modal -->
+  <div class="checkout-modal" id="checkoutModal">
+    <div class="checkout-content">
+      <div class="checkout-header">
+        <h2>Checkout</h2>
+        <button class="close-btn" onclick="closeCheckout()">&times;</button>
+      </div>
+
+      <div class="cart-items-section" id="cartItemsContainer">
+        <!-- Cart items will be populated here -->
+      </div>
+
+      <div class="cart-total">
+        <span class="cart-total-label">Total:</span>
+        <span class="cart-total-amount" id="checkoutTotal">₵0.00</span>
+      </div>
+
+      <div class="payment-methods">
+        <h3>Select Payment Method</h3>
+        
+        <label class="payment-option" onclick="goToPaystackCheckout()" style="cursor: pointer;">
+          <input type="radio" name="paymentMethod" value="paystack" checked>
+          <div class="payment-option-icon" style="background: #119B6C; color: white; border-radius: 4px;">
+            P
+          </div>
+          <div class="payment-option-text">
+            <div class="payment-option-name">Paystack</div>
+            <div class="payment-option-desc">Tap to continue with Paystack</div>
+          </div>
+        </label>
+      </div>
+
+      <div class="checkout-buttons">
+        <button class="btn-pay" onclick="processPayment()">Continue with Paystack</button>
+        <button class="btn-cancel" onclick="closeCheckout()">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Cart functionality
+    class Cart {
+      constructor() {
+        this.items = JSON.parse(localStorage.getItem('cartItems')) || [];
+        this.updateCartCount();
+      }
+
+      addItem(product) {
+        const existingItem = this.items.find(item => item.name === product.name);
+        if (existingItem) {
+          existingItem.quantity += 1;
+        } else {
+          this.items.push({...product, quantity: 1});
+        }
+        localStorage.setItem('cartItems', JSON.stringify(this.items));
+        this.updateCartCount();
+        this.showNotification(`${product.name} added to cart!`);
+      }
+
+      updateCartCount() {
+        const count = this.items.reduce((total, item) => total + item.quantity, 0);
+        const countBadge = document.getElementById('cartCount');
+        if (countBadge) {
+          countBadge.textContent = count;
+        }
+      }
+
+      showNotification(message) {
+        const notification = document.createElement('div');
+        notification.style.cssText = `
+          position: fixed;
+          top: 80px;
+          right: 20px;
+          background: #87CEEB;
+          color: white;
+          padding: 15px 20px;
+          border-radius: 8px;
+          box-shadow: 0 4px 12px rgba(0, 61, 122, 0.3);
+          z-index: 9999;
+          animation: slideIn 0.3s ease-out;
+        `;
+        notification.textContent = message;
+        document.body.appendChild(notification);
+        setTimeout(() => {
+          notification.style.animation = 'slideOut 0.3s ease-out';
+          setTimeout(() => notification.remove(), 300);
+        }, 2000);
+      }
+    }
+
+    const cart = new Cart();
+
+    // Add to cart button functionality
+    document.querySelectorAll('.btn-outline').forEach(button => {
+      button.addEventListener('click', function(e) {
+        e.preventDefault();
+        const card = this.closest('.drug-card');
+        const product = {
+          name: card.querySelector('.drug-name').textContent,
+          price: parseFloat(card.querySelector('.drug-price').textContent.replace('₵', '').split(' ')[0]),
+          category: card.querySelector('.drug-category').textContent
+        };
+        cart.addItem(product);
+      });
+    });
+
+    // Cart icon click - show checkout modal
+    document.getElementById('cartIcon').addEventListener('click', function(e) {
+      e.preventDefault();
+      openCheckout();
+    });
+
+    function openCheckout() {
+      const cartItems = JSON.parse(localStorage.getItem('cartItems')) || [];
+      
+      if (cartItems.length === 0) {
+        alert('Your cart is empty!');
+        return;
+      }
+
+      // Populate cart items in modal
+      const container = document.getElementById('cartItemsContainer');
+      container.innerHTML = '';
+      let total = 0;
+
+      cartItems.forEach((item, index) => {
+        const itemTotal = item.price * item.quantity;
+        total += itemTotal;
+        
+        const itemDiv = document.createElement('div');
+        itemDiv.className = 'cart-item';
+        itemDiv.innerHTML = `
+          <div class="cart-item-info">
+            <div class="cart-item-name">${item.name}</div>
+            <div class="cart-item-qty">Qty: ${item.quantity} × ₵${item.price.toFixed(2)}</div>
+          </div>
+          <div class="cart-item-total">
+            <span>₵${itemTotal.toFixed(2)}</span>
+            <button class="delete-btn" onclick="deleteFromCart(${index})"><i class="fas fa-trash"></i> Delete</button>
+          </div>
+        `;
+        container.appendChild(itemDiv);
+      });
+
+      // Update total
+      document.getElementById('checkoutTotal').textContent = '₵' + total.toFixed(2);
+      
+      // Show modal
+      document.getElementById('checkoutModal').classList.add('active');
+    }
+
+    function deleteFromCart(index) {
+      const cartItems = JSON.parse(localStorage.getItem('cartItems')) || [];
+      cartItems.splice(index, 1);
+      localStorage.setItem('cartItems', JSON.stringify(cartItems));
+      cart.updateCartCount();
+      openCheckout();
+    }
+
+    function closeCheckout() {
+      document.getElementById('checkoutModal').classList.remove('active');
+    }
+
+    function goToPaystackCheckout() {
+      const cartItems = JSON.parse(localStorage.getItem('cartItems')) || [];
+      if (cartItems.length === 0) {
+        alert('Your cart is empty!');
+        return;
+      }
+
+      const total = cartItems.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+      localStorage.setItem('checkoutTotal', total.toFixed(2));
+      localStorage.setItem('checkoutItems', JSON.stringify(cartItems));
+      window.location.href = 'paystack.html';
+    }
+
+    function processPayment() {
+      goToPaystackCheckout();
+    }
+
+    // Search functionality
+    document.querySelector('.search-box button').addEventListener('click', function(e) {
+      e.preventDefault();
+      performSearch();
+    });
+
+    document.querySelector('.search-box input').addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        performSearch();
+      }
+    });
+
+    function performSearch() {
+      const searchTerm = document.querySelector('.search-box input').value.toLowerCase().trim();
+      const drugCards = document.querySelectorAll('.drug-card');
+
+      if (searchTerm === '') {
+        drugCards.forEach(card => {
+          card.style.display = 'flex';
+        });
+        return;
+      }
+
+      let foundResults = false;
+      drugCards.forEach(card => {
+        const drugName = card.querySelector('.drug-name').textContent.toLowerCase();
+        const drugDesc = card.querySelector('.drug-desc').textContent.toLowerCase();
+        const drugCategory = card.querySelector('.drug-category').textContent.toLowerCase();
+
+        if (drugName.includes(searchTerm) || drugDesc.includes(searchTerm) || drugCategory.includes(searchTerm)) {
+          card.style.display = 'flex';
+          foundResults = true;
+        } else {
+          card.style.display = 'none';
+        }
+      });
+
+      if (!foundResults) {
+        alert('No products found matching "' + searchTerm + '". Please try another search.');
+      }
+    }
+
+    // Animation styles
+    const style = document.createElement('style');
+    style.textContent = `
+      @keyframes slideIn {
+        from {
+          transform: translateX(400px);
+          opacity: 0;
+        }
+        to {
+          transform: translateX(0);
+          opacity: 1;
+        }
+      }
+      @keyframes slideOut {
+        from {
+          transform: translateX(0);
+          opacity: 1;
+        }
+        to {
+          transform: translateX(400px);
+          opacity: 0;
+        }
+      }
+    `;
+    document.head.appendChild(style);
+  </script>
+  <script src="scroll-fade.js"></script>
+</body>
+</html>

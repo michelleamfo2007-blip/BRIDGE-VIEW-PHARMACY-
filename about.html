@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>About Us — Bridge View Pharmacy</title>
+    <link rel="stylesheet" href="font.css">
+    <style>
+      :root {
+        --bg: #f4fbff;
+        --card: #ffffff;
+        --text: #06202a;
+        --muted: #4f6370;
+        --brand: #87CEEB;
+        --line: #dbe9f2;
+      }
+
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+
+      body {
+        background: var(--bg);
+        font-family: var(--font-stack);
+        color: var(--text);
+        line-height: 1.6;
+      }
+
+      .wrap {
+        max-width: 980px;
+        margin: 0 auto;
+        padding: 2rem 1rem 3rem;
+      }
+
+      .hero {
+        background: linear-gradient(140deg, #87CEEB, #6db8dd);
+        color: #ffffff;
+        border-radius: 16px;
+        padding: 2rem 1.4rem;
+        margin-bottom: 1rem;
+      }
+
+      .hero h1 {
+        font-size: 2rem;
+        margin-bottom: 0.45rem;
+      }
+
+      .hero p { max-width: 720px; }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+        margin-top: 1rem;
+      }
+
+      .card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 1rem;
+      }
+
+      .card h2 {
+        font-size: 1.1rem;
+        margin-bottom: 0.5rem;
+      }
+
+      .card p, .card li { color: var(--muted); }
+
+      ul {
+        padding-left: 1rem;
+      }
+
+      .full {
+        grid-column: 1 / -1;
+      }
+
+      .links {
+        margin-top: 1rem;
+        display: flex;
+        gap: 0.8rem;
+        flex-wrap: wrap;
+      }
+
+      .btn {
+        display: inline-block;
+        text-decoration: none;
+        border-radius: 10px;
+        padding: 0.65rem 0.9rem;
+        font-weight: 600;
+      }
+
+      .btn-primary {
+        background: #0b1a2b;
+        color: #fff;
+      }
+
+      .btn-light {
+        background: #eaf3f8;
+        color: #163347;
+      }
+
+      @media (max-width: 760px) {
+        .grid { grid-template-columns: 1fr; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <section class="hero">
+        <h1>About Bridge View Pharmacy</h1>
+        <p>Bridge View Pharmacy is a community-focused pharmacy providing trusted medicines, wellness products, and professional guidance to individuals and families. Our goal is to make healthcare simple, safe, and accessible—both in-store and online.</p>
+      </section>
+
+      <section class="grid">
+        <article class="card">
+          <h2>Who We Are</h2>
+          <p>We are a licensed pharmacy team dedicated to reliable dispensing, responsible medicine use, and personal care. Our pharmacists work closely with patients to ensure each medicine is appropriate and clearly understood.</p>
+        </article>
+
+        <article class="card">
+          <h2>What We Offer</h2>
+          <ul>
+            <li>Online medicine ordering for approved product types</li>
+            <li>Prescription upload and refill preparation</li>
+            <li>Mobile money checkout and delivery support</li>
+            <li>Wellness products, vitamins, and health essentials</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h2>Our Mission</h2>
+          <p>To provide affordable, genuine, and safe healthcare products while supporting every customer with trustworthy advice and fast service.</p>
+        </article>
+
+        <article class="card">
+          <h2>Why Customers Choose Us</h2>
+          <ul>
+            <li>Verified medicines from trusted suppliers</li>
+            <li>Simple ordering and transparent pricing</li>
+            <li>Clear medicine usage guidance on receipts</li>
+            <li>Friendly support from experienced staff</li>
+          </ul>
+        </article>
+
+        <article class="card full">
+          <h2>Our Location</h2>
+          <p>You can find us at <strong>Tantra Hills Roundabout, opposite the GOIL filling station</strong>.</p>
+        </article>
+
+        <article class="card full">
+          <h2>Contact & Support</h2>
+          <p>Need help with a medicine, refill, or delivery? We are available to support your order and answer your questions quickly.</p>
+          <div class="links">
+            <a class="btn btn-primary" href="contact.html">Contact Pharmacy</a>
+            <a class="btn btn-light" href="index.html">← Back to Home</a>
+          </div>
+        </article>
+      </section>
+    </main>
+  </body>
+</html>

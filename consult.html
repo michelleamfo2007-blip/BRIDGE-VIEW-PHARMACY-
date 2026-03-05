@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bridge View Pharmacy | Consult</title>
+  <!-- Font Awesome 5 (free) -->
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css">
+  <!-- Google Fonts: Inter (clean & modern) -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #ffffff;
+      color: #87CEEB;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    .top-bar {
+      background-color: #87CEEB;
+      color: white;
+      padding: 0.5rem 0;
+      font-size: 0.9rem;
+      border-bottom: 3px solid #6C9FBD;
+    }
+
+    .top-bar .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .top-contact i {
+      margin-right: 6px;
+      color: #ffffff;
+    }
+
+    .top-contact span {
+      margin-right: 1.8rem;
+    }
+
+    .top-tagline {
+      font-weight: 500;
+      letter-spacing: 0.3px;
+      color: #ffffff;
+    }
+
+    .navbar {
+      background-color: #87CEEB;
+      padding: 0.8rem 0;
+      box-shadow: 0 6px 14px rgba(0, 30, 60, 0.3);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .nav-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo i {
+      font-size: 2.4rem;
+      color: #00BFFF;
+    }
+
+    .logo span {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: -0.5px;
+    }
+
+    .logo span small {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-left: 8px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.4rem;
+      align-items: center;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 500;
+      color: #ffffff;
+      font-size: 1.05rem;
+      transition: 0.2s;
+      padding: 0.3rem 0;
+      border-bottom: 2px solid transparent;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      border-bottom-color: #00BFFF;
+      color: white;
+    }
+
+    .nav-icons a {
+      color: white;
+      margin-left: 1.5rem;
+      font-size: 1.2rem;
+      transition: color 0.2s;
+    }
+
+    .nav-icons a:hover {
+      color: #ffffff;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #87CEEB 0%, #00BFFF 40%, #6C9FBD 100%);
+      color: white;
+      padding: 2.8rem 0 3.5rem 0;
+      margin-bottom: 2.5rem;
+      border-bottom: 4px solid #6C9FBD;
+      box-shadow: inset 0 -2px 8px rgba(0,0,0,0.4);
+    }
+
+    .hero .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 2rem;
+    }
+
+    .hero-text h1 {
+      font-size: 2.8rem;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 0.8rem;
+    }
+
+    .hero-text h1 span {
+      color: #ffffff;
+      border-bottom: 3px solid #6C9FBD;
+    }
+
+    .hero-text p {
+      font-size: 1.2rem;
+      max-width: 550px;
+      color: #ffffff;
+      margin-bottom: 2rem;
+    }
+
+    .section-title {
+      font-size: 2rem;
+      font-weight: 700;
+      margin: 2rem 0 1.8rem 0;
+      color: #87CEEB;
+      border-left: 8px solid #87CEEB;
+      padding-left: 1.5rem;
+    }
+
+    .consult-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 2rem;
+      margin-bottom: 4rem;
+    }
+
+    .specialist-card {
+      background: #ffffff;
+      border-radius: 28px;
+      padding: 2rem;
+      box-shadow: 0 18px 28px -8px rgba(135, 206, 235, 0.15);
+      transition: transform 0.25s ease, box-shadow 0.3s;
+      border: 1px solid #e0e0e0;
+      color: #87CEEB;
+      text-align: center;
+    }
+
+    .specialist-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 28px 34px -8px #001d3d;
+      border-color: #87CEEB;
+    }
+
+    .specialist-avatar {
+      width: 120px;
+      height: 120px;
+      background: #e0f7ff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.5rem auto;
+      border: 3px solid #87CEEB;
+      color: #00BFFF;
+      font-size: 3.5rem;
+    }
+
+    .specialist-name {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+      color: white;
+    }
+
+    .specialist-title {
+      font-size: 0.95rem;
+      color: #00BFFF;
+      margin-bottom: 1rem;
+      font-weight: 600;
+    }
+
+    .specialist-desc {
+      font-size: 0.9rem;
+      color: #666666;
+      margin-bottom: 1.5rem;
+      line-height: 1.5;
+    }
+
+    .specialist-rate {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #87CEEB;
+      margin-bottom: 1.5rem;
+    }
+
+    .btn-primary {
+      background: transparent;
+      border: none;
+      color: #87CEEB;
+      padding: 0.8rem 2rem;
+      border-radius: 40px;
+      font-size: 1rem;
+      font-weight: 700;
+      border: 2px solid #87CEEB;
+      transition: 0.2s;
+      cursor: pointer;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-primary i {
+      color: #87CEEB;
+    }
+
+    .btn-primary:hover {
+      background: #87CEEB;
+      border-color: #00BFFF;
+      color: white;
+    }
+
+    .form-section {
+      background: #ffffff;
+      border-radius: 28px;
+      padding: 2.5rem;
+      margin: 3rem 0;
+      border: 1px solid #e0e0e0;
+    }
+
+    .form-section h2 {
+      color: #87CEEB;
+      margin-bottom: 2rem;
+      font-size: 1.8rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+      display: block;
+      color: #87CEEB;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      border: 2px solid #87CEEB;
+      background: #ffffff;
+      color: #333333;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-family: inherit;
+      transition: border-color 0.2s;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: #00BFFF;
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    .submit-btn {
+      background: #87CEEB;
+      border: none;
+      color: white;
+      padding: 1rem 3rem;
+      border-radius: 40px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      border: 2px solid #87CEEB;
+      transition: 0.2s;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 1rem;
+    }
+
+    .submit-btn:hover {
+      background: #00BFFF;
+    }
+
+    .footer {
+      background: #87CEEB;
+      color: #ffffff;
+      padding: 3rem 0 2rem 0;
+      margin-top: 4rem;
+      border-top: 6px solid #6C9FBD;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 2.5rem;
+    }
+
+    .footer-col p {
+      margin: 0.8rem 0;
+      font-size: 0.95rem;
+    }
+
+    .footer-col p i {
+      color: #ffffff;
+      width: 28px;
+    }
+
+    .footer-col h4 {
+      color: white;
+      margin-bottom: 1rem;
+      border-left: 4px solid #ffffff;
+      padding-left: 0.8rem;
+    }
+
+    .footer-col ul {
+      list-style: none;
+    }
+
+    .footer-col ul li {
+      margin-bottom: 0.7rem;
+    }
+
+    .footer-col ul li a {
+      color: #ffffff;
+      text-decoration: none;
+    }
+
+    .footer-col ul li a:hover {
+      color: #ffffff;
+      text-decoration: underline;
+    }
+
+    .copyright {
+      text-align: center;
+      margin-top: 3rem;
+      padding-top: 1.8rem;
+      border-top: 1px solid #1d3d60;
+      color: #809ec7;
+    }
+
+    @media (max-width: 700px) {
+      .nav-container {
+        flex-direction: column;
+        gap: 0.8rem;
+      }
+      .hero-text h1 {
+        font-size: 2.2rem;
+      }
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+    <link rel="stylesheet" href="font.css">
+</head>
+<body>
+  <!-- top bar -->
+  <div class="top-bar">
+    <div class="container">
+      <div class="top-contact">
+        <span><i class="fas fa-map-marker-alt"></i> Tantra Hills Roundabout, opposite the GOIL filling station</span>
+        <span><i class="fas fa-phone-alt"></i> +233 53 785 8896</span>
+      </div>
+      <div class="top-tagline"><i class="fas fa-prescription-bottle-alt"></i> Trusted since 1987</div>
+    </div>
+  </div>
+
+  <!-- main navigation -->
+  <div class="navbar">
+    <div class="container nav-container">
+      <div class="logo">
+        <i class="fas fa-clinic-medical"></i>
+        <span>BRIDGE VIEW <small>PHARMACY</small></span>
+      </div>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="medicines.html">Medicines</a>
+        <a href="wellness.html">Wellness</a>
+        <a href="consult.html" class="active">Consult</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div class="nav-icons">
+        <a href="#"><i class="fas fa-user-circle"></i></a>
+        <a href="#"><i class="fas fa-shopping-cart"></i></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- hero section -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-text">
+        <h1>Expert medical <span>consultations</span></h1>
+        <p>Connect with qualified healthcare professionals for personalized advice.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <h2 class="section-title">👨‍⚕️ our specialists</h2>
+    <div class="consult-grid">
+      <!-- specialist 1 -->
+      <div class="specialist-card">
+        <div class="specialist-avatar"><i class="fas fa-user-md"></i></div>
+        <div class="specialist-name">Dr. James Mitchell</div>
+        <div class="specialist-title">General Practitioner</div>
+        <div class="specialist-desc">15+ years experience in general medicine. Specializes in preventive care and chronic disease management.</div>
+        <div class="specialist-rate">₵50 <small style="font-weight: 400;">/ 30 min</small></div>
+        <a class="btn-primary" href="consult-request.html"><i class="fas fa-calendar-check"></i> Book Now</a>
+      </div>
+
+      <!-- specialist 2 -->
+      <div class="specialist-card">
+        <div class="specialist-avatar"><i class="fas fa-heartbeat"></i></div>
+        <div class="specialist-name">Dr. Sarah Johnson</div>
+        <div class="specialist-title">Cardiologist</div>
+        <div class="specialist-desc">10+ years in cardiology. Expert in heart health, hypertension, and cardiovascular disease prevention.</div>
+        <div class="specialist-rate">₵75 <small style="font-weight: 400;">/ 30 min</small></div>
+        <a class="btn-primary" href="consult-request.html"><i class="fas fa-calendar-check"></i> Book Now</a>
+      </div>
+
+      <!-- specialist 3 -->
+      <div class="specialist-card">
+        <div class="specialist-avatar"><i class="fas fa-lungs"></i></div>
+        <div class="specialist-name">Dr. Michael Chen</div>
+        <div class="specialist-title">Pulmonologist</div>
+        <div class="specialist-desc">8+ years in respiratory health. Specializes in asthma, COPD, and other lung diseases.</div>
+        <div class="specialist-rate">₵70 <small style="font-weight: 400;">/ 30 min</small></div>
+        <a class="btn-primary" href="consult-request.html"><i class="fas fa-calendar-check"></i> Book Now</a>
+      </div>
+
+      <!-- specialist 4 -->
+      <div class="specialist-card">
+        <div class="specialist-avatar"><i class="fas fa-brain"></i></div>
+        <div class="specialist-name">Dr. Emily Rodriguez</div>
+        <div class="specialist-title">Neurologist</div>
+        <div class="specialist-desc">12+ years in neurology. Expert in migraines, epilepsy, and neurological disorders.</div>
+        <div class="specialist-rate">₵80 <small style="font-weight: 400;">/ 30 min</small></div>
+        <a class="btn-primary" href="consult-request.html"><i class="fas fa-calendar-check"></i> Book Now</a>
+      </div>
+
+      <!-- specialist 5 -->
+      <div class="specialist-card">
+        <div class="specialist-avatar"><i class="fas fa-pills"></i></div>
+        <div class="specialist-name">Dr. David Patel</div>
+        <div class="specialist-title">Pharmacist</div>
+        <div class="specialist-desc">9+ years in clinical pharmacy. Provides medication reviews and drug interaction consultations.</div>
+        <div class="specialist-rate">₵40 <small style="font-weight: 400;">/ 30 min</small></div>
+        <a class="btn-primary" href="consult-request.html"><i class="fas fa-calendar-check"></i> Book Now</a>
+      </div>
+
+      <!-- specialist 6 -->
+      <div class="specialist-card">
+        <div class="specialist-avatar"><i class="fas fa-leaf"></i></div>
+        <div class="specialist-name">Dr. Lisa Anderson</div>
+        <div class="specialist-title">Nutritionist</div>
+        <div class="specialist-desc">7+ years in nutrition science. Specializes in dietary planning for health optimization.</div>
+        <div class="specialist-rate">₵55 <small style="font-weight: 400;">/ 30 min</small></div>
+        <a class="btn-primary" href="consult-request.html"><i class="fas fa-calendar-check"></i> Book Now</a>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <h2><i class="fas fa-clipboard-list" style="color: #00BFFF; margin-right: 12px;"></i> Request a Consultation</h2>
+      <p style="color:#07414f">To request a consultation please use the dedicated page.</p>
+      <a class="btn-primary" href="consult-request.html"><i class="fas fa-calendar-check"></i> Request a Consultation</a>
+    </div>
+  </div>
+
+  <!-- footer -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <h4>Bridge View Pharmacy</h4>
+        <p><i class="fas fa-phone-alt"></i> +233 53 785 8896</p>
+        <p><i class="fas fa-envelope"></i> care@bridgeviewpharm.com</p>
+        <p><i class="fas fa-clock"></i> 24/7 — always open</p>
+      </div>
+      <div class="footer-col">
+        <h4>support</h4>
+        <ul>
+          <li><a href="faqs.html">FAQs</a></li>
+          <li><a href="consultation-guide.html">consultation guide</a></li>
+          <li><a href="specialists.html">specialist profiles</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>specialists</h4>
+        <ul>
+          <li><a href="specialists.html#gp">general practice</a></li>
+          <li><a href="specialists.html#cardio">cardiology</a></li>
+          <li><a href="specialists.html#nutrition">nutrition</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>follow</h4>
+        <ul>
+          <li><a href="https://instagram.com/" target="_blank" rel="noopener"><i class="fab fa-instagram"></i> instagram</a></li>
+          <li><a href="https://facebook.com/" target="_blank" rel="noopener"><i class="fab fa-facebook"></i> facebook</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyright container">
+      <i class="fas fa-capsules" style="color:#2c74c0;"></i> 2025 Bridge View Pharmacy – all rights reserved. blue & black care.
+    </div>
+  </footer>
+  <script src="scroll-fade.js"></script>
+</body>
+</html>

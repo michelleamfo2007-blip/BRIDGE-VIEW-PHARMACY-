@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Request a Consultation — Bridge View Pharmacy</title>
+  <link rel="stylesheet" href="font.css">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font-stack, Arial, sans-serif);
+      background: #f5fbff;
+      color: #0b1a2b;
+      line-height: 1.5;
+    }
+
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 1rem; }
+
+    .top-bar {
+      background: #87CEEB;
+      color: #fff;
+      padding: 0.5rem 0;
+      border-bottom: 3px solid #6C9FBD;
+      font-size: 0.9rem;
+    }
+    .top-bar .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .navbar {
+      background: #87CEEB;
+      padding: 0.8rem 0;
+      box-shadow: 0 6px 14px rgba(12, 54, 94, 0.18);
+    }
+    .nav-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+    }
+    .logo { font-weight: 800; color: #fff; font-size: 1.3rem; text-decoration: none; }
+    .nav-links { display: flex; gap: 1.2rem; flex-wrap: wrap; }
+    .nav-links a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      border-bottom: 2px solid transparent;
+      padding-bottom: 2px;
+    }
+    .nav-links a.active, .nav-links a:hover { border-bottom-color: #fff; }
+
+    .page-wrap { padding: 2rem 0 3rem; }
+    .form-section {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 1.3rem;
+      box-shadow: 0 10px 28px rgba(2,55,85,0.08);
+      border: 1px solid #d9ebf6;
+    }
+
+    .header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.85rem;
+    }
+    h2 { color: #0b3b53; }
+    .lead { color: #4f6370; }
+
+    .form-row { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top: 10px; }
+    .form-group { display:flex; flex-direction:column; }
+    label { font-weight:700; margin-bottom:6px; color: #23465f; }
+    input, select, textarea {
+      padding:10px;
+      border-radius:10px;
+      border:1px solid #d6e7f2;
+      font-family:inherit;
+    }
+    textarea { min-height: 96px; resize: vertical; }
+
+    .btn {
+      border: 0;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .submit-btn { background:#119B6C; color:white; margin-top:12px; }
+    .home-btn { background: #e6f2f9; color: #12364f; }
+
+    .footer {
+      margin-top: 2rem;
+      background: #0b1a2b;
+      color: #d8e6f3;
+      padding: 1rem 0;
+      font-size: 0.9rem;
+      text-align: center;
+    }
+
+    @media (max-width:700px){ .form-row{grid-template-columns:1fr} }
+  </style>
+</head>
+<body>
+  <div class="top-bar">
+    <div class="container">
+      <div>Tantra Hills Roundabout, opposite the GOIL filling station</div>
+      <div>+233 53 785 8896</div>
+    </div>
+  </div>
+
+  <div class="navbar">
+    <div class="container nav-container">
+      <a class="logo" href="index.html">BRIDGE VIEW PHARMACY</a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="medicines.html">Medicines</a>
+        <a href="consult.html" class="active">Consult</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </div>
+
+  <main class="page-wrap">
+    <div class="container">
+    <div class="form-section">
+      <div class="header-row">
+        <div>
+          <h2><i class="fas fa-clipboard-list" style="color:#00BFFF;margin-right:10px"></i> Request a Consultation</h2>
+          <p class="lead">Fill the form and we will contact you to confirm the appointment.</p>
+        </div>
+        <a class="btn home-btn" href="index.html">← Back to Home</a>
+      </div>
+
+      <form id="consultRequestForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="firstName">First name *</label>
+            <input id="firstName" name="firstName" required>
+          </div>
+          <div class="form-group">
+            <label for="lastName">Last name *</label>
+            <input id="lastName" name="lastName" required>
+          </div>
+        </div>
+
+        <div class="form-row" style="margin-top:10px;">
+          <div class="form-group">
+            <label for="email">Email *</label>
+            <input id="email" name="email" type="email" required>
+          </div>
+          <div class="form-group">
+            <label for="phone">Telephone *</label>
+            <input id="phone" name="phone" required placeholder="+233 53 785 8896">
+          </div>
+        </div>
+
+        <div style="margin-top:10px" class="form-row">
+          <div class="form-group">
+            <label for="specialist">Preferred specialist *</label>
+            <select id="specialist" name="specialist" required>
+              <option value="gp">General Practitioner</option>
+              <option value="cardio">Cardiologist</option>
+              <option value="pulmo">Pulmonologist</option>
+              <option value="neuro">Neurologist</option>
+              <option value="pharma">Pharmacist</option>
+              <option value="nutri">Nutritionist</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="date">Preferred date *</label>
+            <input id="date" name="date" type="date" required>
+          </div>
+        </div>
+
+        <div style="margin-top:10px" class="form-group">
+          <label for="notes">Consultation topic *</label>
+          <textarea id="notes" name="notes" rows="4" placeholder="Symptoms or reason for consultation" required></textarea>
+        </div>
+
+        <button class="submit-btn" type="submit"><i class="fas fa-paper-plane"></i> Submit Request</button>
+      </form>
+      <div id="consultMessage" style="margin-top:12px" aria-live="polite"></div>
+    </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">&copy; Bridge View Pharmacy</div>
+  </footer>
+
+  <script src="scroll-fade.js"></script>
+  <script>
+    document.getElementById('consultRequestForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      const req = {
+        firstName: this.firstName.value.trim(),
+        lastName: this.lastName.value.trim(),
+        email: this.email.value.trim(),
+        phone: this.phone.value.trim(),
+        specialist: this.specialist.value,
+        date: this.date.value,
+        notes: this.notes.value.trim(),
+        createdAt: new Date().toISOString()
+      };
+      const arr = JSON.parse(localStorage.getItem('consultRequests')||'[]');
+      arr.push(req);
+      localStorage.setItem('consultRequests', JSON.stringify(arr));
+      document.getElementById('consultMessage').innerHTML = '<div style="background:#e6fbf3;border-left:4px solid #0bb07a;padding:10px;border-radius:6px">Thanks '+req.firstName+', your request for '+req.date+' has been submitted. We will contact you shortly.</div>';
+      this.reset();
+      window.scrollTo({top:0,behavior:'smooth'});
+    });
+  </script>
+</body>
+</html>

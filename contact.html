@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bridge View Pharmacy | Contact</title>
+  <!-- Font Awesome 5 (free) -->
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css">
+  <!-- Google Fonts: Inter (clean & modern) -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #ffffff;
+      color: #87CEEB;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    .top-bar {
+      background-color: #87CEEB;
+      color: white;
+      padding: 0.5rem 0;
+      font-size: 0.9rem;
+      border-bottom: 3px solid #6C9FBD;
+    }
+
+    .top-bar .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .top-contact i {
+      margin-right: 6px;
+      color: #ffffff;
+    }
+
+    .top-contact span {
+      margin-right: 1.8rem;
+    }
+
+    .top-tagline {
+      font-weight: 500;
+      letter-spacing: 0.3px;
+      color: #ffffff;
+    }
+
+    .navbar {
+      background-color: #87CEEB;
+      padding: 0.8rem 0;
+      box-shadow: 0 6px 14px rgba(0, 30, 60, 0.3);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .nav-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo i {
+      font-size: 2.4rem;
+      color: #00BFFF;
+    }
+
+    .logo span {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: -0.5px;
+    }
+
+    .logo span small {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-left: 8px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.4rem;
+      align-items: center;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 500;
+      color: #ffffff;
+      font-size: 1.05rem;
+      transition: 0.2s;
+      padding: 0.3rem 0;
+      border-bottom: 2px solid transparent;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      border-bottom-color: #00BFFF;
+      color: white;
+    }
+
+    .nav-icons a {
+      color: white;
+      margin-left: 1.5rem;
+      font-size: 1.2rem;
+      transition: color 0.2s;
+    }
+
+    .nav-icons a:hover {
+      color: #ffffff;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #87CEEB 0%, #00BFFF 40%, #6C9FBD 100%);
+      color: white;
+      padding: 2.8rem 0 3.5rem 0;
+      margin-bottom: 2.5rem;
+      border-bottom: 4px solid #6C9FBD;
+      box-shadow: inset 0 -2px 8px rgba(0,0,0,0.4);
+    }
+
+    .hero .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 2rem;
+    }
+
+    .hero-text h1 {
+      font-size: 2.8rem;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 0.8rem;
+    }
+
+    .hero-text h1 span {
+      color: #ffffff;
+      border-bottom: 3px solid #6C9FBD;
+    }
+
+    .hero-text p {
+      font-size: 1.2rem;
+      max-width: 550px;
+      color: #ffffff;
+      margin-bottom: 2rem;
+    }
+
+    .section-title {
+      font-size: 2rem;
+      font-weight: 700;
+      margin: 2rem 0 1.8rem 0;
+      color: #87CEEB;
+      border-left: 8px solid #87CEEB;
+      padding-left: 1.5rem;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      margin-bottom: 4rem;
+    }
+
+    .contact-info {
+      background: #ffffff;
+      border-radius: 28px;
+      padding: 2.5rem;
+      border: 1px solid #e0e0e0;
+    }
+
+    .contact-info h3 {
+      color: white;
+      margin-bottom: 2rem;
+      font-size: 1.6rem;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .contact-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .contact-icon {
+      width: 50px;
+      height: 50px;
+      background: #e0f7ff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      color: #00BFFF;
+      flex-shrink: 0;
+    }
+
+    .contact-text h4 {
+      color: white;
+      margin-bottom: 0.3rem;
+      font-weight: 600;
+    }
+
+    .contact-text p {
+      color: #666666;
+      font-size: 0.95rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .contact-text a {
+      color: #00BFFF;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .contact-text a:hover {
+      color: #87CEEB;
+    }
+
+    .form-section {
+      background: #ffffff;
+      border-radius: 28px;
+      padding: 2.5rem;
+      border: 1px solid #e0e0e0;
+    }
+
+    .form-section h2 {
+      color: #87CEEB;
+      margin-bottom: 2rem;
+      font-size: 1.8rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+      display: block;
+      color: #87CEEB;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      border: 2px solid #87CEEB;
+      background: #ffffff;
+      color: #333333;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-family: inherit;
+      transition: border-color 0.2s;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: #00BFFF;
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    .submit-btn {
+      background: #87CEEB;
+      border: none;
+      color: white;
+      padding: 1rem 3rem;
+      border-radius: 40px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      border: 2px solid #87CEEB;
+      transition: 0.2s;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 1rem;
+    }
+
+    .submit-btn:hover {
+      background: #00BFFF;
+    }
+
+    .social-links {
+      background: #ffffff;
+      border-radius: 28px;
+      padding: 2.5rem;
+      border: 1px solid #e0e0e0;
+      text-align: center;
+    }
+
+    .social-links h3 {
+      color: white;
+      margin-bottom: 1.5rem;
+      font-size: 1.6rem;
+    }
+
+    .social-icons {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+    }
+
+    .social-icons a {
+      width: 60px;
+      height: 60px;
+      background: #e0f7ff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      color: #00BFFF;
+      transition: all 0.2s;
+      border: 2px solid #87CEEB;
+    }
+
+    .social-icons a:hover {
+      background: #87CEEB;
+      border-color: #00BFFF;
+      transform: translateY(-4px);
+    }
+
+    .footer {
+      background: #87CEEB;
+      color: #ffffff;
+      padding: 3rem 0 2rem 0;
+      margin-top: 4rem;
+      border-top: 6px solid #6C9FBD;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 2.5rem;
+    }
+
+    .footer-col p {
+      margin: 0.8rem 0;
+      font-size: 0.95rem;
+    }
+
+    .footer-col p i {
+      color: #ffffff;
+      width: 28px;
+    }
+
+    .footer-col h4 {
+      color: white;
+      margin-bottom: 1rem;
+      border-left: 4px solid #ffffff;
+      padding-left: 0.8rem;
+    }
+
+    .footer-col ul {
+      list-style: none;
+    }
+
+    .footer-col ul li {
+      margin-bottom: 0.7rem;
+    }
+
+    .footer-col ul li a {
+      color: #ffffff;
+      text-decoration: none;
+    }
+
+    .footer-col ul li a:hover {
+      color: #ffffff;
+      text-decoration: underline;
+    }
+
+    .copyright {
+      text-align: center;
+      margin-top: 3rem;
+      padding-top: 1.8rem;
+      border-top: 1px solid #1d3d60;
+      color: #809ec7;
+    }
+
+    @media (max-width: 700px) {
+      .nav-container {
+        flex-direction: column;
+        gap: 0.8rem;
+      }
+      .hero-text h1 {
+        font-size: 2.2rem;
+      }
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+    <link rel="stylesheet" href="font.css">
+</head>
+<body>
+  <!-- top bar -->
+  <div class="top-bar">
+    <div class="container">
+      <div class="top-contact">
+        <span><i class="fas fa-map-marker-alt"></i> Tantra Hills Roundabout, opposite the GOIL filling station</span>
+        <span><i class="fas fa-phone-alt"></i> (212) 555 9780</span>
+      </div>
+      <div class="top-tagline"><i class="fas fa-prescription-bottle-alt"></i> Trusted since 1987</div>
+    </div>
+  </div>
+
+  <!-- main navigation -->
+  <div class="navbar">
+    <div class="container nav-container">
+      <div class="logo">
+        <i class="fas fa-clinic-medical"></i>
+        <span>BRIDGE VIEW <small>PHARMACY</small></span>
+      </div>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="medicines.html">Medicines</a>
+        <a href="wellness.html">Wellness</a>
+        <a href="consult.html">Consult</a>
+        <a href="contact.html" class="active">Contact</a>
+      </div>
+      <div class="nav-icons">
+        <a href="#"><i class="fas fa-user-circle"></i></a>
+        <a href="#"><i class="fas fa-shopping-cart"></i></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- hero section -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-text">
+        <h1>Get in <span>touch with us</span></h1>
+        <p>We're here to help. Reach out anytime, and we'll respond as quickly as possible.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <h2 class="section-title">📞 contact information</h2>
+    <div class="contact-grid">
+      <!-- Contact Info -->
+      <div class="contact-info">
+        <h3>Our Details</h3>
+        
+        <div class="contact-item">
+          <div class="contact-icon">
+            <i class="fas fa-map-marker-alt"></i>
+          </div>
+          <div class="contact-text">
+            <h4>Address</h4>
+            <p>Tantra Hills Roundabout</p>
+            <p>Opposite the GOIL filling station</p>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-icon">
+            <i class="fas fa-phone-alt"></i>
+          </div>
+          <div class="contact-text">
+            <h4>Phone</h4>
+              <p><a href="tel:+233537858896">+233 53 785 8896</a></p>
+              <p><a href="tel:+233537858896">Toll Free: +233 53 785 8896</a></p>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-icon">
+            <i class="fas fa-envelope"></i>
+          </div>
+          <div class="contact-text">
+            <h4>Email</h4>
+            <p><a href="mailto:care@bluecrosspharm.com">care@bluecrosspharm.com</a></p>
+            <p><a href="mailto:support@bluecrosspharm.com">support@bluecrosspharm.com</a></p>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-icon">
+            <i class="fas fa-clock"></i>
+          </div>
+          <div class="contact-text">
+            <h4>Hours</h4>
+            <p>24/7 Customer Support</p>
+            <p>Always open for your needs</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact Form -->
+      <div class="form-section">
+        <h2><i class="fas fa-paper-plane" style="color: #00BFFF; margin-right: 12px;"></i> Send us a Message</h2>
+        <form>
+          <div class="form-group">
+            <label>Full Name *</label>
+            <input type="text" placeholder="Your full name" required>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Email Address *</label>
+              <input type="email" placeholder="your.email@example.com" required>
+            </div>
+            <div class="form-group">
+              <label>Phone Number</label>
+              <input type="tel" placeholder="(212) 555 9780">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Subject *</label>
+            <input type="text" placeholder="What is this about?" required>
+          </div>
+
+          <div class="form-group">
+            <label>Message *</label>
+            <textarea placeholder="Tell us how we can help..." required></textarea>
+          </div>
+
+          <button type="submit" class="submit-btn"><i class="fas fa-send"></i> Send Message</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Social Media Section -->
+    <h2 class="section-title">🌐 follow us on social</h2>
+    <div class="social-links">
+      <h3>Connect with BlueCross Pharmacy</h3>
+      <div class="social-icons">
+        <a href="#" title="Facebook"><i class="fab fa-facebook"></i></a>
+        <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="#" title="Twitter"><i class="fab fa-twitter"></i></a>
+        <a href="#" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
+        <a href="#" title="YouTube"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- footer -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <h4>Bridge View Pharmacy</h4>
+        <p><i class="fas fa-phone-alt"></i> +1 (212) 555 9780</p>
+        <p><i class="fas fa-envelope"></i> care@bridgeviewpharm.com</p>
+        <p><i class="fas fa-clock"></i> 24/7 — always open</p>
+      </div>
+      <div class="footer-col">
+        <h4>support</h4>
+        <ul>
+          <li><a href="faqs.html">FAQs</a></li>
+          <li><a href="contact.html">contact us</a></li>
+          <li><a href="feedback.html">feedback</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>company</h4>
+        <ul>
+          <li><a href="about.html">about us</a></li>
+          <li><a href="careers.html">careers</a></li>
+          <li><a href="privacy.html">privacy</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>follow</h4>
+        <ul>
+          <li><a href="https://instagram.com/" target="_blank" rel="noopener"><i class="fab fa-instagram"></i> instagram</a></li>
+          <li><a href="https://facebook.com/" target="_blank" rel="noopener"><i class="fab fa-facebook"></i> facebook</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyright container">
+      <i class="fas fa-capsules" style="color:#2c74c0;"></i> 2025 Bridge View Pharmacy – all rights reserved. blue & black care.
+    </div>
+  </footer>
+  <script src="scroll-fade.js"></script>
+</body>
+</html>

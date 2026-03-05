@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Delivery — Bridge View Pharmacy</title>
+    <link rel="stylesheet" href="font.css">
+    <style>body{padding:2rem;font-family:var(--font-stack);color:#06202a}</style>
+  </head>
+  <body>
+    <main>
+      <h1>Delivery Request</h1>
+      <p>Fill the form below to request delivery. We'll contact you to confirm pickup and payment details.</p>
+
+      <form id="deliveryForm" onsubmit="return submitDelivery(event)" style="max-width:720px;margin-top:1rem">
+        <label>First name<br><input name="first" required style="width:100%;padding:.6rem;border:1px solid #ccc;border-radius:6px"></label>
+        <label style="display:block;margin-top:.6rem">Last name<br><input name="last" required style="width:100%;padding:.6rem;border:1px solid #ccc;border-radius:6px"></label>
+        <label style="display:block;margin-top:.6rem">Email<br><input type="email" name="email" required style="width:100%;padding:.6rem;border:1px solid #ccc;border-radius:6px"></label>
+        <label style="display:block;margin-top:.6rem">Telephone<br><input name="phone" required style="width:100%;padding:.6rem;border:1px solid #ccc;border-radius:6px"></label>
+        <label style="display:block;margin-top:.6rem">Location / Address<br><input name="location" required style="width:100%;padding:.6rem;border:1px solid #ccc;border-radius:6px"></label>
+        <label style="display:block;margin-top:.6rem">Price to be paid (e.g. 25.00)<br><input name="price" required style="width:200px;padding:.6rem;border:1px solid #ccc;border-radius:6px"></label>
+        <div style="margin-top:1rem">
+          <button type="submit" style="padding:.6rem 1rem;background:#2ea37b;color:#fff;border:none;border-radius:8px;font-weight:600">Request Delivery</button>
+          <button type="reset" style="padding:.6rem 1rem;margin-left:.5rem;border-radius:8px">Reset</button>
+        </div>
+      </form>
+
+      <div id="deliveryMsg" style="margin-top:1rem;color:#2a6;display:none">Delivery request saved (demo). We'll contact you soon.</div>
+
+      <p style="margin-top:1.5rem"><a href="index.html">← Back to Home</a></p>
+    </main>
+
+    <script>
+      function submitDelivery(e){
+        e.preventDefault();
+        const f=new FormData(e.target);
+        const data={first:f.get('first'),last:f.get('last'),email:f.get('email'),phone:f.get('phone'),location:f.get('location'),price:f.get('price'),time:new Date().toISOString()};
+        const store=JSON.parse(localStorage.getItem('deliveryRequests')||'[]');
+        store.push(data);
+        localStorage.setItem('deliveryRequests',JSON.stringify(store));
+        document.getElementById('deliveryMsg').style.display='block';
+        e.target.reset();
+        return false;
+      }
+    </script>
+  </body>
+</html>
